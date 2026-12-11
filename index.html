@@ -307,7 +307,7 @@
   @keyframes beat { 40% { transform: scale(1.35); } }
   @media (max-width: 900px) {
     .ad { left: 14px; right: 14px; top: 14px; width: auto; } .ad-img img { height: 120px; }
-    .w0 { top: 150px; right: 22px; left: auto; width: auto; }
+    .w0 { top: 22px; right: 24px; left: auto; width: auto; padding: 8px 14px; } .w0 i { display: none; }
     .w1, .w2 { width: calc(50% - 19px); padding: 10px 12px; gap: 8px; } .w1 i, .w2 i { width: 28px; height: 28px; }
     .w1 { top: auto; bottom: 92px; left: 14px; right: auto; } .w2 { top: auto; bottom: 92px; right: 14px; }
     .w3 { top: auto; bottom: 16px; left: 14px; right: 14px; }
@@ -354,6 +354,16 @@
   .anim .jstage.go .app { animation: appIn .4s ease-out both, gone .38s cubic-bezier(.5,0,.8,.4) calc(1.9s + var(--o) * .14s) forwards; }
   .anim .jstage.go .one { animation: oneIn .7s cubic-bezier(.2,1.4,.4,1) 3.5s forwards; }
   .anim .jstage.go.out .one { animation: oneOut .4s ease-in forwards; }
+  /* the orange dot: every deleted app leaves a spark, sparks merge, the dot lands next to the O */
+  .anim .jstage .od { opacity: 0; }
+  .anim .jstage.landed .od { opacity: 1; }
+  .anim .jstage.go .one b, .anim .jstage.go .one small { opacity: 0; animation: txtIn .45s ease-out 4.85s forwards; }
+  .anim .jstage.landed .one-ic { animation: landGlow .9s ease-out; }
+  .spark, .orb { position: absolute; left: 0; top: 0; z-index: 3; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 35% 35%, #ffb36b, var(--accent) 70%); box-shadow: 0 0 12px 3px rgba(242,140,60,.55); }
+  .spark { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+  .orb { transition: width .25s cubic-bezier(.2,1.6,.4,1), height .25s cubic-bezier(.2,1.6,.4,1), margin .25s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 0 22px 6px rgba(242,140,60,.5); }
+  @keyframes txtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes landGlow { 0% { box-shadow: 0 0 0 10px rgba(242,166,90,.18), 0 0 80px 20px rgba(242,166,90,.45), 0 24px 50px rgba(60,30,10,.25); } 35% { box-shadow: 0 0 0 22px rgba(242,166,90,.28), 0 0 120px 40px rgba(242,166,90,.7), 0 24px 50px rgba(60,30,10,.25); } 100% { box-shadow: 0 0 0 10px rgba(242,166,90,.18), 0 0 80px 20px rgba(242,166,90,.45), 0 24px 50px rgba(60,30,10,.25); } }
   @keyframes appIn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
   @keyframes oneOut { from { opacity: 1; } to { opacity: 0; transform: scale(.9); } }
   @keyframes jiggle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
@@ -395,6 +405,7 @@
   .foot-links a { font-size: 15px; color: #f1e6de; text-decoration: none; }
   .foot-links a:hover { color: #f2a65a; }
   .foot-bot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 13.5px; color: #8f7d71; }
+  .foot-legal { font-weight: 600; color: #d8c8bc; }
   .foot-social { display: flex; gap: 10px; }
   .foot-social a { display: grid; place-items: center; width: 38px; height: 38px; color: #f1e6de; background: rgba(255,255,255,.06); border-radius: 12px; }
   .foot-social a:hover { color: #1a110c; background: #f2a65a; }
@@ -611,7 +622,7 @@
       </div>
       <div class="jstage" role="img" aria-label="Ten apps (Zoom, WhatsApp, Google Pay, PhonePe, Google Forms, Wix, Meta Ads, Calendly, Google Drive, Sheets) replaced by one OpenSlate app">
         <div class="apps"><div class="app" style="--i:0;--o:2"><span class="ic" style="background:#0B5CFF;"><svg width="52" height="52" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M5.033 14.649H.743a.74.74 0 0 1-.686-.458.74.74 0 0 1 .16-.808L3.19 10.41H1.06A1.06 1.06 0 0 1 0 9.35h3.957c.301 0 .57.18.686.458a.74.74 0 0 1-.161.808L1.51 13.59h2.464c.585 0 1.06.475 1.06 1.06zM24 11.338c0-1.14-.927-2.066-2.066-2.066-.61 0-1.158.265-1.537.686a2.061 2.061 0 0 0-1.536-.686c-1.14 0-2.066.926-2.066 2.066v3.311a1.06 1.06 0 0 0 1.06-1.06v-2.251a1.004 1.004 0 0 1 2.013 0v2.251c0 .586.474 1.06 1.06 1.06v-3.311a1.004 1.004 0 0 1 2.012 0v2.251c0 .586.475 1.06 1.06 1.06zM16.265 12a2.728 2.728 0 1 1-5.457 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0zm-4.82 0a2.728 2.728 0 1 1-5.458 0 2.728 2.728 0 0 1 5.457 0zm-1.06 0a1.669 1.669 0 1 0-3.338 0 1.669 1.669 0 0 0 3.338 0z"/></svg><b class="x">✕</b></span><span class="nm">Zoom</span></div><div class="app" style="--i:1;--o:5"><span class="ic" style="background:#25D366;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><b class="x">✕</b></span><span class="nm">WhatsApp</span></div><div class="app" style="--i:2;--o:9"><span class="ic" style="background:#ffffff;box-shadow: inset 0 0 0 1px #e8e8ec;"><svg width="52" height="52" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></svg><b class="x">✕</b></span><span class="nm">Google Pay</span></div><div class="app" style="--i:3;--o:0"><span class="ic" style="background:#5F259F;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></svg><b class="x">✕</b></span><span class="nm">PhonePe</span></div><div class="app" style="--i:4;--o:7"><span class="ic" style="background:#7248B9;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M14.727 6h6l-6-6v6zm0 .727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zM7.91 17.318a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm0-3.273a.819.819 0 1 1 .001-1.637.819.819 0 0 1 0 1.637zm0-3.272a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm9 6.409h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818V9.273h6.818v1.363z"/></svg><b class="x">✕</b></span><span class="nm">Google Forms</span></div><div class="app" style="--i:5;--o:4"><span class="ic" style="background:#141414;"><svg width="52" height="52" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="m0 7.354 2.113 9.292h.801a1.54 1.54 0 0 0 1.506-1.218l1.351-6.34a.171.171 0 0 1 .167-.137c.08 0 .15.058.167.137l1.352 6.34a1.54 1.54 0 0 0 1.506 1.218h.805l2.113-9.292h-.565c-.62 0-1.159.43-1.296 1.035l-1.26 5.545-1.106-5.176a1.76 1.76 0 0 0-2.19-1.324c-.639.176-1.113.716-1.251 1.365l-1.094 5.127-1.26-5.537A1.33 1.33 0 0 0 .563 7.354H0zm13.992 0a.951.951 0 0 0-.951.95v8.342h.635a.952.952 0 0 0 .951-.95V7.353h-.635zm1.778 0 3.158 4.66-3.14 4.632h1.325c.368 0 .712-.181.918-.486l1.756-2.59a.12.12 0 0 1 .197 0l1.754 2.59c.206.305.55.486.918.486h1.326l-3.14-4.632L24 7.354h-1.326c-.368 0-.712.181-.918.486l-1.772 2.617a.12.12 0 0 1-.197 0L18.014 7.84a1.108 1.108 0 0 0-.918-.486H15.77z"/></svg><b class="x">✕</b></span><span class="nm">Wix</span></div><div class="app" style="--i:6;--o:8"><span class="ic" style="background:#0467DF;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg><b class="x">✕</b></span><span class="nm">Meta Ads</span></div><div class="app" style="--i:7;--o:1"><span class="ic" style="background:#006BFF;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M19.655 14.262c.281 0 .557.023.828.064 0 .005-.005.01-.005.014-.105.267-.234.534-.381.786l-1.219 2.106c-1.112 1.936-3.177 3.127-5.411 3.127h-2.432c-2.23 0-4.294-1.191-5.412-3.127l-1.218-2.106a6.251 6.251 0 0 1 0-6.252l1.218-2.106C6.736 4.832 8.8 3.641 11.035 3.641h2.432c2.23 0 4.294 1.191 5.411 3.127l1.219 2.106c.147.252.271.519.381.786 0 .004.005.009.005.014-.267.041-.543.064-.828.064-1.816 0-2.501-.607-3.291-1.306-.764-.676-1.711-1.517-3.44-1.517h-1.029c-1.251 0-2.387.455-3.2 1.278-.796.805-1.233 1.904-1.233 3.099v1.411c0 1.196.437 2.295 1.233 3.099.813.823 1.949 1.278 3.2 1.278h1.034c1.729 0 2.676-.841 3.439-1.517.791-.703 1.471-1.306 3.287-1.301Zm.005-3.237c.399 0 .794-.036 1.179-.11-.002-.004-.002-.01-.002-.014-.073-.414-.193-.823-.349-1.218.731-.12 1.407-.396 1.986-.819 0-.004-.005-.013-.005-.018-.331-1.085-.832-2.101-1.489-3.03-.649-.915-1.435-1.719-2.331-2.395-1.867-1.398-4.088-2.138-6.428-2.138-1.448 0-2.855.28-4.175.841-1.273.543-2.423 1.315-3.407 2.299S2.878 6.552 2.341 7.83c-.557 1.324-.842 2.726-.842 4.175 0 1.448.281 2.855.842 4.174.542 1.274 1.314 2.423 2.298 3.407s2.129 1.761 3.407 2.299c1.324.556 2.727.841 4.175.841 2.34 0 4.561-.74 6.428-2.137a10.815 10.815 0 0 0 2.331-2.396c.652-.929 1.158-1.949 1.489-3.03 0-.004.005-.014.005-.018-.579-.423-1.255-.699-1.986-.819.161-.395.276-.804.349-1.218.005-.009.005-.014.005-.023.869.166 1.692.506 2.404 1.035.685.505.552 1.075.446 1.416C22.184 20.437 17.619 24 12.221 24c-6.625 0-12-5.375-12-12s5.37-12 12-12c5.398 0 9.963 3.563 11.471 8.464.106.341.239.915-.446 1.421-.717.529-1.535.873-2.404 1.034.128.716.128 1.45 0 2.166-.387-.074-.782-.11-1.182-.11-4.184 0-3.968 2.823-6.736 2.823h-1.029c-1.899 0-3.15-1.357-3.15-3.095v-1.411c0-1.738 1.251-3.094 3.15-3.094h1.034c2.768 0 2.552 2.823 6.731 2.827Z"/></svg><b class="x">✕</b></span><span class="nm">Calendly</span></div><div class="app" style="--i:8;--o:6"><span class="ic" style="background:#ffffff;box-shadow: inset 0 0 0 1px #e8e8ec;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></svg><b class="x">✕</b></span><span class="nm">Google Drive</span></div><div class="app" style="--i:9;--o:3"><span class="ic" style="background:#34A853;"><svg width="40" height="40" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg><b class="x">✕</b></span><span class="nm">Sheets</span></div></div>
-        <div class="one"><span class="one-ic"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#141414"/><circle cx="15" cy="18" r="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24.5" cy="9.5" r="3.6" style="fill: var(--accent)"/></svg></span><b>1 app. 1 login.</b><small>Everything above, in OpenSlate.</small></div>
+        <div class="one"><span class="one-ic"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#141414"/><circle cx="15" cy="18" r="7" fill="none" stroke="#fff" stroke-width="3.2"/><circle class="od" cx="24.5" cy="9.5" r="3.6" style="fill: var(--accent)"/></svg></span><b>1 app. 1 login.</b><small>Everything above, in OpenSlate.</small></div>
       </div>
     </section>
   </main>
@@ -648,7 +659,7 @@
         </nav>
       </div>
       <div class="foot-bot">
-        <span>© 2026 [Company legal name]. All rights reserved.</span>
+        <span>© 2026 OpenSlate. A product of <b class="foot-legal">NucleusHQ Tech (India) Private Limited</b>.</span>
         <span class="foot-social">
           <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
           <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
@@ -751,11 +762,59 @@
   var st = document.querySelector('.jstage');
   if (!st || !document.documentElement.classList.contains('anim')) return;
   var t1, t2, visible = false, idle = true;
+  var od = st.querySelector('.od'), timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function centre(el) {
+    var r = el.getBoundingClientRect(), s = st.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - s.left, y: r.top + r.height / 2 - s.top, w: r.width };
+  }
+  function sparks() {
+    var canAnim = !!Element.prototype.animate;
+    var F = centre(od), M = { x: F.x, y: Math.max(34, F.y - 60) }, size = F.w, got = 0;
+    var orb = document.createElement('i'); orb.className = 'orb';
+    orb.style.cssText = 'width:0;height:0;transform:translate(' + M.x + 'px,' + M.y + 'px)';
+    st.appendChild(orb);
+    function grow() {
+      got++; var d = Math.round(size * (0.45 + 0.55 * got / 10));
+      orb.style.width = orb.style.height = d + 'px'; orb.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px';
+    }
+    st.querySelectorAll('.app').forEach(function (app) {
+      var o = +getComputedStyle(app).getPropertyValue('--o');
+      later(function () {
+        var A = centre(app.querySelector('.ic')), sp = document.createElement('i');
+        sp.className = 'spark'; st.appendChild(sp);
+        var mx = (A.x + M.x) / 2 + (A.x < M.x ? -30 : 30), my = Math.max(16, Math.min(A.y, M.y) - 24);
+        if (!canAnim) { sp.remove(); grow(); return; }
+        sp.animate([
+          { transform: 'translate(' + A.x + 'px,' + A.y + 'px) scale(.4)', opacity: 0 },
+          { transform: 'translate(' + A.x + 'px,' + A.y + 'px) scale(1.3)', opacity: 1, offset: .12 },
+          { transform: 'translate(' + mx + 'px,' + my + 'px) scale(1)', opacity: 1, offset: .55 },
+          { transform: 'translate(' + M.x + 'px,' + M.y + 'px) scale(.7)', opacity: 1 }
+        ], { duration: 700, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' }).onfinish = function () { sp.remove(); grow(); };
+      }, 2000 + o * 140);
+    });
+    /* tile has risen by 4.2s: drop the dot into its corner */
+    later(function () {
+      var T = centre(od), d = T.w;
+      orb.style.transition = 'none'; orb.style.width = orb.style.height = d + 'px'; orb.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px';
+      var land = function () { orb.remove(); st.classList.add('landed'); };
+      if (!canAnim) return land();
+      orb.animate([
+        { transform: 'translate(' + M.x + 'px,' + M.y + 'px)' },
+        { transform: 'translate(' + (T.x + 18) + 'px,' + (T.y - 30) + 'px)', offset: .45 },
+        { transform: 'translate(' + T.x + 'px,' + T.y + 'px) scale(1.25,.8)', offset: .8 },
+        { transform: 'translate(' + T.x + 'px,' + T.y + 'px)' }
+      ], { duration: 560, easing: 'cubic-bezier(.5,0,.4,1)', fill: 'forwards' }).onfinish = land;
+    }, 4250);
+  }
   function go() {
     idle = false; clearTimeout(t1); clearTimeout(t2);
-    st.classList.remove('go', 'out'); void st.offsetWidth; st.classList.add('go');
-    t1 = setTimeout(function () { st.classList.add('out'); }, 6600);   /* hold the answer ~2.4s, then loop */
-    t2 = setTimeout(function () { if (visible) go(); else idle = true; }, 7000);
+    timers.forEach(clearTimeout); timers = [];
+    st.querySelectorAll('.spark, .orb').forEach(function (n) { n.remove(); });
+    st.classList.remove('go', 'out', 'landed'); void st.offsetWidth; st.classList.add('go');
+    sparks();
+    t1 = setTimeout(function () { st.classList.add('out'); }, 7600);   /* hold the answer ~2.4s, then loop */
+    t2 = setTimeout(function () { if (visible) go(); else idle = true; }, 8000);
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
